@@ -65,7 +65,7 @@ export function calculateAllTimeWins(teams) {
     for (const team of teams) {
         const gamesPlayed = team.wins + team.losses;
         team.winPercentage = gamesPlayed > 0
-            ? (team.wins / gamesPlayed).toFixed(3)
+            ? (team.wins / gamesPlayed).toFixed(2)
             : "0.000";
     }
 }
