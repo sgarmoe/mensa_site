@@ -1,15 +1,48 @@
 import { calculateAllTimeStatistics } from "../helpers/processAllTimeData.js";
+import { processMatchupDataForNeon } from "./fetchRegMatchupData.js";
+import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
 
 //goal: aggregate and process season statistics for each team 
 //includes reg and playoff W%, PA, PF for each year
 //want to execute weekly for ongoing seasons to keep updated data
 
-//should be able to use the reg and playoff specific calls to 
-//processWeeklyMatchupData to return the distinct data that can 
-//be separately put into neon and also aggregated
+function aggregateDataForNeon() {   //final method to call & process all data
 
-//TODO
-//analyze current data processing fns to find best way of 
-//getting aggregated and non agg data to HERE to be processed
-//for neon writing
+    const gamesMap = fetchRegSznGamesMap(year);
+    const playoffGamesMap = fetchPlayoffGamesMap(year);
 
+
+
+}
+
+
+
+
+async function fetchRegSznGamesMap(year) {
+    if(!year) {
+        throw new Error("no year detected: ", Error);
+    }
+
+    const gamesMap = await processMatchupDataForNeon(year);
+    return gamesMap;
+}
+
+async function fetchPlayoffGamesMap(year) {
+    if (!year) {
+        throw new Error("no year detected: ", Error);
+    }
+
+    const playoffGameMap = await processPlayoffBracketForNeon(year);
+    return playoffGameMap; 
+}
+
+
+function processRegDataForNeon(gamesMap) {
+
+
+
+}
+
+function processPlayoffDataForNeon(playoffGameMap) {
+    
+}
