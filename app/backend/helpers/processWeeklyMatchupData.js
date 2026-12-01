@@ -123,6 +123,7 @@ export async function processWeeklyMatchupData(year, weeks) {
             week: currentWeek, 
             matchup_id, 
             roster_id: teamA.roster_id,
+            team_name: teamAName,
             opponent_roster_id: teamB.roster_id, 
             opponent_name: teamBName,
             pf: teamAPoints,

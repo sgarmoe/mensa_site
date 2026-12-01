@@ -14,9 +14,13 @@ async function testNeonProcessing(year) {
     // console.log("User data for 2026", users);
 
     //TESTING REG MATCHUP PROCESSING
-    // console.log("starting matchup raw data fetch");
-    // const matchupRawData = await processMatchupDataForNeon(2026);
-    // console.log("raw matchup data: ", matchupRawData[1]);
+    console.log("starting matchup raw data fetch");
+    const matchupRawData = await processMatchupDataForNeon(2026);
+
+    for (let i = 0; i < 25; i++) {
+        console.log("raw matchup data: ", matchupRawData[i]);
+    }
+    
 
 
     //TESTING PLAYOFF DATA PROCESSING

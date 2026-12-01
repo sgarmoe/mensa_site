@@ -19,6 +19,7 @@ export async function processMatchupDataForNeon(year) {
         }
 
         return games.map((game) => ({
+            team_name: game.team_name,
             roster_id,
             season: game.year,
             week: game.week,
