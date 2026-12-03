@@ -3,6 +3,7 @@ import { processUserDataForNeon } from "./fetchUsersData.js";
 import { processMatchupDataForNeon } from "./fetchRegMatchupData.js";
 import { SEASONS } from "../config/seasons.js";
 import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
+import { aggregateDataForNeon } from "./fetchSeasonData.js";
 
 const { leagueId } = SEASONS[2025];
 
@@ -14,12 +15,12 @@ async function testNeonProcessing(year) {
     // console.log("User data for 2026", users);
 
     //TESTING REG MATCHUP PROCESSING
-    console.log("starting matchup raw data fetch");
-    const matchupRawData = await processMatchupDataForNeon(2026);
+    // console.log("starting matchup raw data fetch");
+    // const matchupRawData = await processMatchupDataForNeon(2026);
 
-    for (let i = 0; i < 25; i++) {
-        console.log("raw matchup data: ", matchupRawData[i]);
-    }
+    // for (let i = 0; i < 25; i++) {
+    //     console.log("raw matchup data: ", matchupRawData[i]);
+    // }
     
 
 
@@ -29,6 +30,10 @@ async function testNeonProcessing(year) {
     // //only need ROWS for neon processing info
     // console.log(playoffData.rows);
 
+    //TESTING AGGREGATE DATA STEPS
+    console.log("Testing data agg and processing steps");
+    const formattedRegSznData = await aggregateDataForNeon(year);
+    console.log(formattedRegSznData);
 }
 
 const year = 2025;

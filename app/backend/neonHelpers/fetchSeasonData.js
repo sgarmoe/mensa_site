@@ -6,12 +6,14 @@ import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
 //includes reg and playoff W%, PA, PF for each year
 //want to execute weekly for ongoing seasons to keep updated data
 
-function aggregateDataForNeon() {   //final method to call & process all data
+export async function aggregateDataForNeon(year) {   //final method to call & process all data
 
-    const gamesMap = fetchRegSznGamesMap(year);
-    const playoffGamesMap = fetchPlayoffGamesMap(year);
+    const gamesMap = await fetchRegSznGamesMap(year);
+    const playoffGamesMap = await fetchPlayoffGamesMap(year);
 
+    const formattedGamesMap = formatRegData(gamesMap);
 
+    return formattedGamesMap;
 
 }
 
@@ -37,8 +39,35 @@ async function fetchPlayoffGamesMap(year) {
 }
 
 
-function processRegDataForNeon(gamesMap) {
+function formatRegData(gamesMap) {
+    // if (!Array.isArray(gamesMap)) {
+    //     throw new TypeError("Regular-season games must be an array");
+    // }
 
+    const gamesByRosterId = new Map();
+
+    for (const game of gamesMap) {
+        if (game?.roster_id == null) {
+            throw new Error("Regular-season game is missing a roster ID");
+        }
+
+        if (!gamesByRosterId.has(game.roster_id)) {
+            gamesByRosterId.set(game.roster_id, []);
+        }
+
+        gamesByRosterId.get(game.roster_id).push(game);
+    }
+
+    for (const games of gamesByRosterId.values()) {
+        games.sort((first, second) => first.week - second.week);
+    }
+
+    return gamesByRosterId;
+}
+
+function processRegSznData(gamesMap) {
+    //do math on formatted reg szn data
+    console.log(gamesMap[1]);
 
 
 }
