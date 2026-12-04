@@ -11,9 +11,14 @@ export async function aggregateDataForNeon(year) {   //final method to call & pr
     const gamesMap = await fetchRegSznGamesMap(year);
     const playoffGamesMap = await fetchPlayoffGamesMap(year);
 
-    const formattedGamesMap = formatRegData(gamesMap);
+    const gamesByRosterId = formatRegData(gamesMap);
 
-    return formattedGamesMap;
+
+    //all agg data need to be pushed to a single flat object
+    //will account one team for one full season 
+
+    
+    return gamesByRosterId;
 
 }
 
