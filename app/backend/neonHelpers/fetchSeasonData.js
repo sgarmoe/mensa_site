@@ -8,12 +8,21 @@ import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
 
 export async function aggregateDataForNeon(year) {   //final method to call & process all data
 
-    const gamesMap = await fetchRegSznGamesMap(year);
+
+    //get each games map for processing
+    
+    const regSznGamesMap = await fetchRegSznGamesMap(year);
     const playoffGamesMap = await fetchPlayoffGamesMap(year);
 
-    const gamesByRosterId = formatRegData(gamesMap);
+
+    //format data to be ready for math processing
+    const gamesByRosterId = formatRegData(regSznGamesMap);
 
 
+    //math process each data set 
+    const processedRegData = processRegSznData(gamesByRosterId);
+
+    //combine processed data into one for Neon writing
     //all agg data need to be pushed to a single flat object
     //will account one team for one full season 
 
@@ -23,15 +32,13 @@ export async function aggregateDataForNeon(year) {   //final method to call & pr
 }
 
 
-
-
 async function fetchRegSznGamesMap(year) {
     if(!year) {
         throw new Error("no year detected: ", Error);
     }
 
-    const gamesMap = await processMatchupDataForNeon(year);
-    return gamesMap;
+    const regSznGamesMap = await processMatchupDataForNeon(year);
+    return regSznGamesMap;
 }
 
 async function fetchPlayoffGamesMap(year) {
@@ -43,7 +50,6 @@ async function fetchPlayoffGamesMap(year) {
     return playoffGameMap; 
 }
 
-
 function formatRegData(gamesMap) {
     // if (!Array.isArray(gamesMap)) {
     //     throw new TypeError("Regular-season games must be an array");
@@ -51,7 +57,7 @@ function formatRegData(gamesMap) {
 
     const gamesByRosterId = new Map();
 
-    for (const game of gamesMap) {
+    for (const game of gamesMap.values()) {
         if (game?.roster_id == null) {
             throw new Error("Regular-season game is missing a roster ID");
         }
@@ -66,17 +72,32 @@ function formatRegData(gamesMap) {
     for (const games of gamesByRosterId.values()) {
         games.sort((first, second) => first.week - second.week);
     }
-
     return gamesByRosterId;
 }
 
+
+
 function processRegSznData(gamesMap) {
+    //ITERATE WITH MAP APPROPRIATE SYNTAX
+    //data are ready for processing as of 12/9
+
     //do math on formatted reg szn data
-    console.log(gamesMap[1]);
+    console.log("entered processRegSznData");
+
+
+    for (const [rosterId, games] of gamesMap) {
+        console.log(rosterId, games[0]);
+        // for (const game of games) {
+        //     console.log(rosterId, game);
+        // }
+    }
+
+    //for loop to process each roster according to ID,
+    //resulting in PF, PA, and % for full szn 
 
 
 }
 
-function processPlayoffDataForNeon(playoffGameMap) {
+function processPlayoffData(playoffGameMap) {
     
 }
