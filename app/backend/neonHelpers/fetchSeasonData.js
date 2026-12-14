@@ -1,6 +1,7 @@
 import { calculateAllTimeStatistics } from "../helpers/processAllTimeData.js";
 import { processMatchupDataForNeon } from "./fetchRegMatchupData.js";
 import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
+import { Result } from "postcss";
 
 //goal: aggregate and process season statistics for each team 
 //includes reg and playoff W%, PA, PF for each year
@@ -51,9 +52,6 @@ async function fetchPlayoffGamesMap(year) {
 }
 
 function formatRegData(gamesMap) {
-    // if (!Array.isArray(gamesMap)) {
-    //     throw new TypeError("Regular-season games must be an array");
-    // }
 
     const gamesByRosterId = new Map();
 
@@ -79,9 +77,18 @@ function formatRegData(gamesMap) {
 
 function processRegSznData(gamesMap) {
     //ITERATE WITH MAP APPROPRIATE SYNTAX
-    //data are ready for processing as of 12/9
+    //ues map: uses roster ID as the key, and data as the values stored 
+    //in reference with that key 
 
-    //do math on formatted reg szn data
+    //determine how to push all data to the map and process for W%
+
+    //assign all roster IDs to map as new keys
+    //sort by roster ID to put all in numerical order
+    //iterate over map according to each roster ID
+    //calculate wins, losses, total games, W%, PF, PA
+    //push all to final map and return 
+
+    const finalRegSznData = new Map();
     console.log("entered processRegSznData");
 
 
@@ -92,6 +99,17 @@ function processRegSznData(gamesMap) {
         // }
     }
 
+    for (const [rosterId, games] of gamesMap ) {
+        if (rosterId == null) {
+            break;
+        }
+        finalRegSznData.push({
+            pf, 
+            pa, 
+            result
+        });
+    }
+
     //for loop to process each roster according to ID,
     //resulting in PF, PA, and % for full szn 
 
@@ -100,4 +118,4 @@ function processRegSznData(gamesMap) {
 
 function processPlayoffData(playoffGameMap) {
     
-}
+} 
