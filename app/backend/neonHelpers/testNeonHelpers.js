@@ -33,7 +33,7 @@ async function testNeonProcessing(year) {
     //TESTING AGGREGATE DATA STEPS
     console.log("Testing data agg and processing steps");
     const formattedRegSznData = await aggregateDataForNeon(year);
-    //console.log(formattedRegSznData);
+    console.log([...formattedRegSznData]);
 }
 
 const year = 2025;

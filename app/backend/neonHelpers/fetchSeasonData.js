@@ -9,29 +9,27 @@ import { Result } from "postcss";
 
 export async function aggregateDataForNeon(year) {   //final method to call & process all data
 
-
-    //get each games map for processing
-    
+    //fetch each games map 
     const regSznGamesMap = await fetchRegSznGamesMap(year);
-    const playoffGamesMap = await fetchPlayoffGamesMap(year);
+    const playoffBracket = await fetchPlayoffGamesMap(year);
 
-
-    //format data to be ready for math processing
+    //format data to be ready for processing
     const gamesByRosterId = formatRegData(regSznGamesMap);
+    const playoffGamesByRosterId = formatPlayoffData(playoffBracket);
 
-
-    //math process each data set 
+    // process each data set 
     const processedRegData = processRegSznData(gamesByRosterId);
+    //placeholder to put playoff processing
+
 
     //combine processed data into one for Neon writing
     //all agg data need to be pushed to a single flat object
     //will account one team for one full season 
 
     
-    return gamesByRosterId;
+    return processedRegData;
 
 }
-
 
 async function fetchRegSznGamesMap(year) {
     if(!year) {
@@ -73,48 +71,41 @@ function formatRegData(gamesMap) {
     return gamesByRosterId;
 }
 
+function formatPlayoffData(playoffBracket) {
+    //need to create Map w exact same structure as reg szn data
+    
+
+
+
+}
+
 
 
 function processRegSznData(gamesMap) {
-    //ITERATE WITH MAP APPROPRIATE SYNTAX
-    //ues map: uses roster ID as the key, and data as the values stored 
-    //in reference with that key 
-
-    //determine how to push all data to the map and process for W%
-
-    //assign all roster IDs to map as new keys
-    //sort by roster ID to put all in numerical order
-    //iterate over map according to each roster ID
-    //calculate wins, losses, total games, W%, PF, PA
-    //push all to final map and return 
 
     const finalRegSznData = new Map();
     console.log("entered processRegSznData");
 
-
     for (const [rosterId, games] of gamesMap) {
-        console.log(rosterId, games[0]);
-        // for (const game of games) {
-        //     console.log(rosterId, game);
-        // }
-    }
+        const totals = { games: 0, pf: 0, pa: 0, wins: 0, losses: 0, ties: 0 };
 
-    for (const [rosterId, games] of gamesMap ) {
-        if (rosterId == null) {
-            break;
+        for (const { pf, pa, result } of games) {
+            totals.games++;
+            totals.pf +=pf;
+            totals.pa +=pa;
+
+            if (result === "W") totals.wins++;
+            else if (result === "L") totals.losses++;
+            else if (result === "T") totals.ties++;
         }
-        finalRegSznData.push({
-            pf, 
-            pa, 
-            result
-        });
+
+        finalRegSznData.set(rosterId, totals);
     }
-
-    //for loop to process each roster according to ID,
-    //resulting in PF, PA, and % for full szn 
-
-
+    return finalRegSznData;
 }
+
+
+
 
 function processPlayoffData(playoffGameMap) {
     
