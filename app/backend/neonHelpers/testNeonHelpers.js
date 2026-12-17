@@ -7,6 +7,12 @@ import { aggregateDataForNeon } from "./fetchSeasonData.js";
 
 const { leagueId } = SEASONS[2025];
 
+
+//TODO
+//use tests file to retrieve all data, validate final structure, 
+//and return ready for writing
+
+
 async function testNeonProcessing(year) {
 
     //TESTING USER PROCESSING
