@@ -1,11 +1,11 @@
 import "../config/loadEnv.js";
 import { processUserDataForNeon } from "./fetchUsersData.js";
 import { processMatchupDataForNeon } from "./fetchRegMatchupData.js";
-import { SEASONS } from "../config/seasons.js";
+import { CURRENT_YEAR, SEASONS } from "../config/seasons.js";
 import { processPlayoffBracketForNeon } from "./fetchPlayoffMatchData.js";
 import { aggregateDataForNeon } from "./fetchSeasonData.js";
 
-const { leagueId } = SEASONS[2025];
+const { leagueId } = SEASONS[CURRENT_YEAR];
 
 async function testNeonProcessing(year) {
 
@@ -15,19 +15,19 @@ async function testNeonProcessing(year) {
     console.log("User data for 2026", users);
 
     // REG MATCHUP PROCESSING
-    console.log("starting matchup raw data fetch");
-    const matchupRawData = await processMatchupDataForNeon(2026);
+    //console.log("starting matchup raw data fetch");
+    //const matchupRawData = await processMatchupDataForNeon(2026);
 
     // PLAYOFF DATA PROCESSING
-    console.log("starting playoff data processing");
-    const playoffData = await processPlayoffBracketForNeon(year);
+    //console.log("starting playoff data processing");
+    //const playoffData = await processPlayoffBracketForNeon(year);
     //only need ROWS for neon processing info
-    console.log(playoffData.rows);
+    //console.log(playoffData.rows);
 
     //TESTING AGGREGATE DATA STEPS
-    console.log("Testing data agg and processing steps");
-    const formattedSeasonData = await aggregateDataForNeon(year);
-    console.log([...formattedSeasonData]);
+    //console.log("Testing data agg and processing steps");
+    //const formattedSeasonData = await aggregateDataForNeon(year);
+    //console.log([...formattedSeasonData]);
 
 
 }
